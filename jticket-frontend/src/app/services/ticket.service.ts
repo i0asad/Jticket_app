@@ -7,7 +7,10 @@ import { Ticket, TicketPriority, TicketStatus, PassRequest, Page, User } from '.
   providedIn: 'root'
 })
 export class TicketService {
-  private apiUrl = 'http://localhost:8080/api';
+  private apiUrl = localStorage.getItem('API_URL') || 
+    (window.location.origin.includes('localhost') 
+      ? 'http://localhost:8080/api' 
+      : '/api');
 
   constructor(private http: HttpClient) {}
 
