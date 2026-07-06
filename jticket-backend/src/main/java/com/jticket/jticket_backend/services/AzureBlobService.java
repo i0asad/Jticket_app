@@ -5,4 +5,5 @@ import java.io.IOException;
 
 public interface AzureBlobService {
     String uploadFile(MultipartFile file) throws IOException;
+    String generatePresignedUrl(String blobUrl);
 }

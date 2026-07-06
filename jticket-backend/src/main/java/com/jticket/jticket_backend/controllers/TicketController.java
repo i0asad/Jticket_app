@@ -5,6 +5,7 @@ import com.jticket.jticket_backend.entities.Ticket;
 import com.jticket.jticket_backend.entities.TicketPriority;
 import com.jticket.jticket_backend.entities.TicketStatus;
 import com.jticket.jticket_backend.entities.UserRole;
+import com.jticket.jticket_backend.services.AzureBlobService;
 import com.jticket.jticket_backend.services.PassRequestService;
 import com.jticket.jticket_backend.services.TicketService;
 import org.springframework.data.domain.Page;
@@ -27,10 +28,12 @@ public class TicketController {
 
     private final TicketService ticketService;
     private final PassRequestService passRequestService;
+    private final AzureBlobService azureBlobService;
 
-    public TicketController(TicketService ticketService, PassRequestService passRequestService) {
+    public TicketController(TicketService ticketService, PassRequestService passRequestService, AzureBlobService azureBlobService) {
         this.ticketService = ticketService;
         this.passRequestService = passRequestService;
+        this.azureBlobService = azureBlobService;
     }
 
     private UserRole getCallerRole(Authentication authentication) {
@@ -45,14 +48,18 @@ public class TicketController {
         if (ticket == null) return null;
         UUID callerId = (UUID) authentication.getDetails();
         UserRole callerRole = getCallerRole(authentication);
-        return TicketResponse.fromTicket(ticket, callerId, callerRole);
+        String presignedUrl = azureBlobService.generatePresignedUrl(ticket.getImageUrl());
+        return TicketResponse.fromTicket(ticket, presignedUrl, callerId, callerRole);
     }
 
     private Page<TicketResponse> toResponsePage(Page<Ticket> page, Authentication authentication) {
         if (page == null) return null;
         UUID callerId = (UUID) authentication.getDetails();
         UserRole callerRole = getCallerRole(authentication);
-        return page.map(ticket -> TicketResponse.fromTicket(ticket, callerId, callerRole));
+        return page.map(ticket -> {
+            String presignedUrl = azureBlobService.generatePresignedUrl(ticket.getImageUrl());
+            return TicketResponse.fromTicket(ticket, presignedUrl, callerId, callerRole);
+        });
     }
 
     @PostMapping

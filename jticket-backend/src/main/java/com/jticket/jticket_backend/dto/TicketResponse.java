@@ -36,7 +36,7 @@ public class TicketResponse {
 
     public TicketResponse() {}
 
-    public static TicketResponse fromTicket(Ticket ticket, UUID callerId, UserRole callerRole) {
+    public static TicketResponse fromTicket(Ticket ticket, String presignedUrl, UUID callerId, UserRole callerRole) {
         TicketResponse resp = new TicketResponse();
         resp.id = ticket.getId();
         resp.title = ticket.getTitle();
@@ -48,7 +48,7 @@ public class TicketResponse {
         resp.reviewedById = ticket.getReviewedById();
         resp.assignedById = ticket.getAssignedById();
         resp.rejectedById = ticket.getRejectedById();
-        resp.imageUrl = ticket.getImageUrl();
+        resp.imageUrl = presignedUrl;
         resp.dueDate = ticket.getDueDate();
         resp.createdAt = ticket.getCreatedAt();
         resp.updatedAt = ticket.getUpdatedAt();
