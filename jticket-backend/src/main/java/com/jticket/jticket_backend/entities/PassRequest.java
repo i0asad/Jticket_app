@@ -1,23 +1,34 @@
 package com.jticket.jticket_backend.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "pass_requests")
+@Getter
+@Setter
+@NoArgsConstructor
 public class PassRequest {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @NotNull(message = "Ticket ID is required")
     @Column(name = "ticket_id", nullable = false)
     private UUID ticketId;
 
+    @NotNull(message = "Worker ID is required")
     @Column(name = "worker_id", nullable = false)
     private UUID workerId;
 
+    @NotBlank(message = "Reason is required")
+    @Size(max = 500, message = "Reason cannot exceed 500 characters")
     @Column(nullable = false, length = 500)
     private String reason;
 
@@ -34,78 +45,10 @@ public class PassRequest {
     @Column(name = "reviewed_at")
     private Instant reviewedAt;
 
-    public PassRequest() {
-    }
-
     public PassRequest(UUID ticketId, UUID workerId, String reason) {
         this.ticketId = ticketId;
         this.workerId = workerId;
         this.reason = reason;
     }
-
-    // Getters and setters
-
-    public UUID getId() {
-        return id;
-    }
-
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
-    public UUID getTicketId() {
-        return ticketId;
-    }
-
-    public void setTicketId(UUID ticketId) {
-        this.ticketId = ticketId;
-    }
-
-    public UUID getWorkerId() {
-        return workerId;
-    }
-
-    public void setWorkerId(UUID workerId) {
-        this.workerId = workerId;
-    }
-
-    public String getReason() {
-        return reason;
-    }
-
-    public void setReason(String reason) {
-        this.reason = reason;
-    }
-
-    public PassRequestStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(PassRequestStatus status) {
-        this.status = status;
-    }
-
-    public UUID getReviewedById() {
-        return reviewedById;
-    }
-
-    public void setReviewedById(UUID reviewedById) {
-        this.reviewedById = reviewedById;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(Instant createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public Instant getReviewedAt() {
-        return reviewedAt;
-    }
-
-    public void setReviewedAt(Instant reviewedAt) {
-        this.reviewedAt = reviewedAt;
-    }
 }
+
