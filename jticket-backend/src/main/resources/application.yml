@@ -24,9 +24,9 @@ app:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
   # First admin bootstrap (auto-created if no ADMIN exists)
   admin:
-    username: admin
-    email: admin@jticket.local
-    password: admin123
+    username: ${ADMIN_USERNAME:admin}
+    email: ${ADMIN_EMAIL:admin@jticket.local}
+    password: ${ADMIN_PASSWORD:admin123}
   # SLA thresholds in hours
   sla:
     low-hours: 168       # 7 days

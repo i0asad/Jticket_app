@@ -4,7 +4,7 @@ import com.jticket.jticket_backend.entities.User;
 import com.jticket.jticket_backend.entities.UserRole;
 import com.jticket.jticket_backend.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -17,9 +17,9 @@ public class JticketBackendApplication {
 		SpringApplication.run(JticketBackendApplication.class, args);
 	}
 
-	// Auto-create first admin on startup if none exists
+	// Auto-create first admin on startup if none exists using ApplicationRunner
 	@Bean
-	CommandLineRunner bootstrapAdmin(UserRepository userRepository,
+	ApplicationRunner bootstrapAdmin(UserRepository userRepository,
 									 PasswordEncoder passwordEncoder,
 									 @Value("${app.admin.username}") String adminUsername,
 									 @Value("${app.admin.email}") String adminEmail,
@@ -34,3 +34,4 @@ public class JticketBackendApplication {
 		};
 	}
 }
+
