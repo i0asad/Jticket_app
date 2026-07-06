@@ -1,0 +1,58 @@
+.about-section {
+  max-width: 600px;
+  margin: 40px auto 20px;
+  padding: 25px;
+  background-color: var(--surface-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.about-section h3 {
+  color: var(--text-primary);
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.about-section p {
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+.test-credentials {
+  background-color: var(--bg-color);
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--primary-color);
+  margin-top: 20px;
+}
+
+.test-credentials h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.test-credentials ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.test-credentials li {
+  margin-bottom: 5px;
+}
+
+.test-credentials code {
+  background-color: var(--surface-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  color: var(--primary-color);
+  font-weight: bold;
+}

@@ -10,7 +10,7 @@ export class TicketService {
   private apiUrl = localStorage.getItem('API_URL') || 
     (window.location.origin.includes('localhost') 
       ? 'http://localhost:8080/api' 
-      : '/api');
+      : 'https://jticket-backend-api-h2fbcghnabbwh9a0.centralindia-01.azurewebsites.net/api');
 
   constructor(private http: HttpClient) {}
 

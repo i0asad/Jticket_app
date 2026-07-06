@@ -1,15 +1,19 @@
 <nav class="navbar">
   <div class="navbar-brand">
-    <h1>JTicket</h1>
+    <a routerLink="/" class="brand-link"><h1>JTicket</h1></a>
   </div>
-  @if (authService.isLoggedIn()) {
-    <div class="navbar-menu">
+  <div class="navbar-menu">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    <a routerLink="/features" routerLinkActive="active">Features</a>
+    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    @if (authService.isLoggedIn()) {
       <a routerLink="/board" routerLinkActive="active">Board</a>
       @if (isAdmin()) {
         <a routerLink="/admin" routerLinkActive="active">Admin Panel</a>
       }
-    </div>
-  }
+    }
+  </div>
   <div class="navbar-actions">
     <button class="btn-theme-toggle" (click)="toggleTheme()" [title]="isDarkTheme() ? 'Switch to Light Theme' : 'Switch to Dark Theme'">
       <i class="fa-solid" [ngClass]="isDarkTheme() ? 'fa-sun' : 'fa-moon'"></i>
