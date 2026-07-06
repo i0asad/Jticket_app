@@ -1,0 +1,16 @@
+.admin-container { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
+.table-responsive { overflow-x: auto; }
+.user-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.user-table th, .user-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+.user-table th { background-color: rgba(0,0,0,0.2); font-weight: 500; }
+.score { font-weight: bold; }
+.score-high { color: var(--success-color); }
+.score-medium { color: var(--warning-color); }
+.score-low { color: var(--danger-color); }
+.role-select { min-width: 120px; padding: 0.25rem 0.5rem; height: auto; }
+.action-buttons { display: flex; gap: 0.25rem; }
+.header-margin { margin: 0; }
+.icon-margin { margin-right: 0.5rem; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.mt-4 { margin-top: 1.5rem; }
+.text-center { text-align: center; }

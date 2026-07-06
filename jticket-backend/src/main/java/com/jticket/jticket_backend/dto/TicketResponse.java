@@ -55,14 +55,14 @@ public class TicketResponse {
         resp.assignedAt = ticket.getAssignedAt();
         resp.completedAt = ticket.getCompletedAt();
 
-        // Users shouldn't be able to see the request ratings of their requests
+        // Hide request rating from client
         if (callerRole != UserRole.ADMIN && callerId != null && callerId.equals(ticket.getCreatedById())) {
             resp.ticketRating = null;
         } else {
             resp.ticketRating = ticket.getTicketRating();
         }
 
-        // Workers and mods shouldn't be able to see the work ratings by the user to prevent friction
+        // Hide work rating from worker/mod
         if (callerRole == UserRole.WORKER || callerRole == UserRole.MOD) {
             resp.workerRating = null;
             resp.ratingFeedback = null;

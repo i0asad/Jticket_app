@@ -39,7 +39,7 @@ public class User {
     @Column(nullable = false)
     private boolean banned = false;
 
-    // Credibility tracking fields — only meaningful for WORKER role
+    // Worker stats
     @Column(nullable = false)
     private int credibilityScore = 100;
 

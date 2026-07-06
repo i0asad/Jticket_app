@@ -73,7 +73,7 @@ public class PassRequestServiceImpl implements PassRequestService {
         Ticket ticket = ticketRepository.findById(passRequest.getTicketId())
                 .orElseThrow(() -> new IllegalArgumentException("Ticket not found"));
         
-        // Penalize Mod who originally assigned it
+        // Penalize the assigning mod
         if (ticket.getAssignedById() != null) {
             userRepository.findById(ticket.getAssignedById()).ifPresent(assigner -> {
                 if (assigner.getRole() == UserRole.MOD) {

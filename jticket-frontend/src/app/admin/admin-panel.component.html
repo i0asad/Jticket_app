@@ -1,0 +1,75 @@
+<div class="admin-container">
+  <div class="card glass">
+    <div class="card-header text-center">
+      <h2 class="header-margin"><i class="fa-solid fa-users-gear icon-margin"></i> User Management</h2>
+    </div>
+    <div class="card-body">
+      @if (isLoading()) {
+        <div class="text-center"><i class="fa-solid fa-spinner fa-spin"></i> Loading users...</div>
+      } @else {
+        <div class="table-responsive">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th><i class="fa-solid fa-user"></i> Username</th>
+                <th><i class="fa-solid fa-envelope"></i> Email</th>
+                <th><i class="fa-solid fa-shield"></i> Role</th>
+                <th><i class="fa-solid fa-circle-info"></i> Status</th>
+                <th><i class="fa-solid fa-star"></i> Credibility</th>
+                <th><i class="fa-solid fa-chart-line"></i> Stats (On-Time / Passed / Late)</th>
+                <th><i class="fa-solid fa-gear"></i> Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of users(); track user.id) {
+                <tr>
+                  <td>{{ user.username }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>
+                    <select [ngModel]="user.role" (ngModelChange)="changeRole(user.id, $event)" class="form-control role-select">
+                      <option value="CLIENT">CLIENT</option>
+                      <option value="WORKER">WORKER</option>
+                      <option value="MOD">MOD</option>
+                      <option value="ADMIN">ADMIN</option>
+                    </select>
+                  </td>
+                  <td>
+                    <span class="badge" [ngClass]="user.banned ? 'badge-cancelled' : 'badge-completed'">
+                      {{ user.banned ? 'BANNED' : 'ACTIVE' }}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="score" [ngClass]="user.credibilityScore | scoreClass">
+                      {{ user.role === 'ADMIN' ? 'N/A' : user.credibilityScore }}
+                    </span>
+                  </td>
+                  <td>
+                    {{ user.onTimeCompletions }} / {{ user.passedTickets }} / {{ user.lateCompletions }}
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      @if (!user.banned) {
+                        <button (click)="banUser(user.id)" class="btn btn-danger btn-sm" title="Ban User"><i class="fa-solid fa-ban"></i></button>
+                      } @else {
+                        <button (click)="unbanUser(user.id)" class="btn btn-success btn-sm" title="Unban User"><i class="fa-solid fa-check"></i></button>
+                      }
+                      <button (click)="resetPassword(user.id)" class="btn btn-warning btn-sm" title="Reset Password"><i class="fa-solid fa-key"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        
+        @if (totalPages() > 1) {
+          <div class="pagination mt-4 flex-between">
+            <button class="btn btn-secondary" [disabled]="currentPage() === 0" (click)="changePage(-1)">Previous</button>
+            <span>Page {{ currentPage() + 1 }} of {{ totalPages() }}</span>
+            <button class="btn btn-secondary" [disabled]="currentPage() >= totalPages() - 1" (click)="changePage(1)">Next</button>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>

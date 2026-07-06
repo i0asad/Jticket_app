@@ -1,4 +1,4 @@
-/* Global Variables */
+/* Vars */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
@@ -12,7 +12,7 @@
   --danger-color: #ef4444;
   --info-color: #3b82f6;
   
-  /* Dark Mode Palette */
+  /* Dark theme */
   --bg-color: #0f172a;
   --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
   --surface-color: rgba(30, 41, 59, 0.7);
@@ -31,7 +31,7 @@
   --glass-blur: blur(10px);
 }
 
-/* Base Styles */
+/* Base */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -57,7 +57,7 @@ p {
   margin-bottom: 1rem;
 }
 
-/* Glassmorphism Classes */
+/* Glass cards */
 .glass {
   background: var(--surface-color);
   backdrop-filter: var(--glass-blur);
@@ -92,7 +92,7 @@ p {
   padding: 1.5rem;
 }
 
-/* Button Styles */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -134,9 +134,24 @@ p {
 .btn-warning { background-color: var(--warning-color); color: white; }
 .btn-warning:hover:not(:disabled) { filter: brightness(1.1); box-shadow: 0 0 10px var(--warning-color); }
 
-.btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+.btn-icon {
+  background: none;
+  border: none;
+  color: var(--text-color-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  transition: color 0.2s;
+}
 
-/* Form Styles */
+.btn-icon:hover { color: var(--text-color); }
+
+.btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+.btn-block { width: 100%; }
+
+/* Forms */
 .form-group {
   margin-bottom: 1.25rem;
 }
@@ -146,6 +161,9 @@ p {
   margin-bottom: 0.5rem;
   font-weight: 500;
   color: var(--text-color-light);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .form-control {
@@ -167,6 +185,11 @@ p {
   background-color: rgba(0, 0, 0, 0.3);
 }
 
+.form-control.is-invalid {
+  border-color: var(--danger-color);
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
 textarea.form-control { min-height: 100px; resize: vertical; }
 
 select.form-control {
@@ -178,29 +201,17 @@ select.form-control {
 }
 select.form-control option { background-color: var(--bg-color); color: var(--text-color); }
 
-/* Utilities */
-.text-center { text-align: center; }
-.text-muted { color: var(--text-color-light); }
-.text-warning { color: var(--warning-color); }
-.mb-3 { margin-bottom: 1rem; }
-.mt-3 { margin-top: 1rem; }
-.mt-4 { margin-top: 1.5rem; }
-.mr-2 { margin-right: 0.5rem; }
-.flex { display: flex; }
-.justify-between { justify-content: space-between; }
-.items-center { align-items: center; }
-.position-relative { position: relative; }
-
 /* Badges */
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.25em 0.6em;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
-  vertical-align: baseline;
   border-radius: 9999px;
 }
 
@@ -219,157 +230,10 @@ select.form-control option { background-color: var(--bg-color); color: var(--tex
 .status-passed { background-color: rgba(100, 116, 139, 0.2); color: #94a3b8; }
 .status-cancelled, .status-rejected { background-color: rgba(239, 68, 68, 0.2); color: #f87171; }
 
-/* Modals */
-.modal-overlay {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-color: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  animation: fadeIn 0.3s ease;
-}
+.badge-completed { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
+.badge-cancelled { background-color: rgba(239, 68, 68, 0.2); color: #f87171; }
 
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-.modal-content {
-  width: 90%;
-  max-width: 500px;
-  max-height: 90vh;
-  overflow-y: auto;
-  transform: scale(0.95);
-  animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-@keyframes modalPop { to { transform: scale(1); } }
-
-.btn-close {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: var(--text-color-light);
-  cursor: pointer;
-  line-height: 1;
-}
-
-.btn-close:hover { color: var(--danger-color); }
-
-/* Layout Specifics */
-.auth-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 1rem;
-}
-
-.auth-container .card {
-  width: 100%;
-  max-width: 450px;
-}
-
-.auth-container a { color: var(--primary-color); text-decoration: none; }
-.auth-container a:hover { text-decoration: underline; }
-
-.board-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-.board-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.tabs {
-  display: flex;
-  gap: 0.5rem;
-  background: rgba(0, 0, 0, 0.2);
-  padding: 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-color);
-}
-
-.tab-btn {
-  background: transparent;
-  border: none;
-  padding: 0.6rem 1.2rem;
-  border-radius: 999px;
-  font-weight: 500;
-  color: var(--text-color-light);
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.tab-btn:hover { color: var(--text-color); }
-
-.tab-btn.active {
-  background: var(--primary-color);
-  color: white;
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
-}
-
-.ticket-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
-}
-
-.no-tickets {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 4rem;
-  background: var(--surface-color);
-  border-radius: var(--border-radius);
-  border: 1px dashed var(--border-color);
-  color: var(--text-color-light);
-}
-
-.ticket-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.ticket-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-}
-
-.ticket-title { font-size: 1.1rem; margin-bottom: 0.5rem; }
-.ticket-desc { color: var(--text-color-light); font-size: 0.9rem; flex-grow: 1; }
-
-.ticket-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-top: 1rem;
-  font-size: 0.8rem;
-  color: var(--text-color-light);
-}
-
-.ticket-actions {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  flex-wrap: wrap;
-}
-
-.ticket-actions .btn { flex: 1; }
-
-.pass-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
-}
-
+/* Alerts */
 .error-message {
   padding: 0.75rem;
   background-color: rgba(239, 68, 68, 0.1);
@@ -377,9 +241,12 @@ select.form-control option { background-color: var(--bg-color); color: var(--tex
   border-radius: var(--border-radius);
   font-size: 0.9rem;
   border: 1px solid rgba(239, 68, 68, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-/* Light Theme Variables and Overrides */
+/* Light theme overrides */
 body.light-theme {
   --bg-color: #f8fafc;
   --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
@@ -410,14 +277,6 @@ body.light-theme select.form-control option {
   color: #0f172a;
 }
 
-body.light-theme .tabs {
-  background: rgba(0, 0, 0, 0.05);
-}
-
-body.light-theme .ticket-actions {
-  background-color: rgba(0, 0, 0, 0.02);
-}
-
 body.light-theme .card-header {
   background: rgba(0, 0, 0, 0.02);
 }
@@ -430,4 +289,3 @@ body.light-theme .btn-secondary {
 body.light-theme .btn-secondary:hover:not(:disabled) {
   background-color: #94a3b8;
 }
-

@@ -33,19 +33,19 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Public endpoints
+                        // Public routes
                         .requestMatchers("/api/auth/**").permitAll()
 
-                        // Restrict ticket creation to CLIENT and ADMIN
+                        // Client/Admin only
                         .requestMatchers(HttpMethod.POST, "/api/tickets").hasAnyRole("CLIENT", "ADMIN")
 
-                        // Admin-only endpoints
+                        // Admin routes
                         .requestMatchers(HttpMethod.GET, "/api/users/search-workers").hasAnyRole("MOD", "ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/tickets/*/revive").hasRole("ADMIN")
                         .requestMatchers("/api/users/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/tickets/**").hasRole("ADMIN")
 
-                        // MOD+ endpoints
+                        // Mod routes
                         .requestMatchers(HttpMethod.PUT, "/api/tickets/*/approve").hasAnyRole("MOD", "ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/tickets/*/reject").hasAnyRole("MOD", "ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/tickets/*/assign").hasAnyRole("MOD", "ADMIN")
@@ -57,7 +57,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/tickets/status/**").hasAnyRole("MOD", "ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/tickets/search").hasAnyRole("MOD", "ADMIN")
 
-                        // Any authenticated user
+                        // Auth required
                         .requestMatchers("/api/**").authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
@@ -73,7 +73,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:4200")); // Angular dev server
+        configuration.setAllowedOrigins(List.of("http://localhost:4200")); // Allow local dev
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         configuration.setAllowCredentials(true);

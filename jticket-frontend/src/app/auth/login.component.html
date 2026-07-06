@@ -1,0 +1,38 @@
+<div class="auth-container">
+  <div class="card">
+    <div class="card-header text-center">
+      <h2 class="login-header"><i class="fa-solid fa-right-to-bracket icon-margin"></i> Login to JTicket</h2>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="username"><i class="fa-solid fa-user icon-margin"></i> Username</label>
+          <input type="text" id="username" formControlName="username" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="password"><i class="fa-solid fa-lock icon-margin"></i> Password</label>
+          <div class="password-container">
+            <input [type]="showPassword() ? 'text' : 'password'" id="password" formControlName="password" class="form-control password-input">
+            <button type="button" class="btn btn-icon password-toggle-btn" (click)="togglePassword()">
+              <i class="fa-solid" [ngClass]="showPassword() ? 'fa-eye-slash' : 'fa-eye'"></i>
+            </button>
+          </div>
+        </div>
+        
+        @if (error()) {
+          <div class="error-message error-margin">
+            <i class="fa-solid fa-triangle-exclamation icon-margin"></i> {{ error() }}
+          </div>
+        }
+        
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loginForm.invalid || isLoading()">
+          <i class="fa-solid fa-arrow-right-to-bracket icon-margin"></i> {{ isLoading() ? 'Logging in...' : 'Login' }}
+        </button>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Don't have an account? <a routerLink="/register">Register</a></p>
+      </div>
+    </div>
+  </div>
+</div>

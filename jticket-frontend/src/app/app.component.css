@@ -40,6 +40,16 @@
   border-bottom-color: var(--primary-color);
 }
 
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.auth-link {
+  margin-right: 10px;
+}
+
 .navbar-user {
   display: flex;
   align-items: center;
@@ -76,4 +86,3 @@
   background-color: var(--border-color);
   transform: rotate(15deg) scale(1.05);
 }
-

@@ -17,7 +17,7 @@ public class JticketBackendApplication {
 		SpringApplication.run(JticketBackendApplication.class, args);
 	}
 
-	// Auto-create first admin on startup if none exists using ApplicationRunner
+	// Setup default admin
 	@Bean
 	ApplicationRunner bootstrapAdmin(UserRepository userRepository,
 									 PasswordEncoder passwordEncoder,

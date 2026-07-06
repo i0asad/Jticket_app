@@ -1,0 +1,51 @@
+<div class="auth-container">
+  <div class="card">
+    <div class="card-header text-center">
+      <h2 class="register-header"><i class="fa-solid fa-user-plus icon-margin"></i> Register for JTicket</h2>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="username"><i class="fa-solid fa-user icon-margin"></i> Username</label>
+          <input type="text" id="username" formControlName="username" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="email"><i class="fa-solid fa-envelope icon-margin"></i> Email</label>
+          <input type="email" id="email" formControlName="email" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="password"><i class="fa-solid fa-lock icon-margin"></i> Password</label>
+          <div class="password-container">
+            <input [type]="showPassword() ? 'text' : 'password'" id="password" formControlName="password" class="form-control password-input">
+            <button type="button" class="btn btn-icon password-toggle-btn" (click)="togglePassword()">
+              <i class="fa-solid" [ngClass]="showPassword() ? 'fa-eye-slash' : 'fa-eye'"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword"><i class="fa-solid fa-lock icon-margin"></i> Confirm Password</label>
+          <div class="password-container">
+            <input [type]="showConfirmPassword() ? 'text' : 'password'" id="confirmPassword" formControlName="confirmPassword" class="form-control password-input">
+            <button type="button" class="btn btn-icon password-toggle-btn" (click)="toggleConfirmPassword()">
+              <i class="fa-solid" [ngClass]="showConfirmPassword() ? 'fa-eye-slash' : 'fa-eye'"></i>
+            </button>
+          </div>
+        </div>
+        
+        @if (error()) {
+          <div class="error-message error-margin">
+            <i class="fa-solid fa-triangle-exclamation icon-margin"></i> {{ error() }}
+          </div>
+        }
+        
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="registerForm.invalid || isLoading()">
+          <i class="fa-solid fa-right-to-bracket icon-margin"></i> {{ isLoading() ? 'Registering...' : 'Register' }}
+        </button>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Already have an account? <a routerLink="/login">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>
