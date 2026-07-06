@@ -1,0 +1,26 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <h1>JTicket</h1>
+  </div>
+  <div class="navbar-menu" *ngIf="authService.isLoggedIn()">
+    <a routerLink="/board" routerLinkActive="active">Board</a>
+    <a *ngIf="isAdmin" routerLink="/admin" routerLinkActive="active">Admin Panel</a>
+  </div>
+  <div class="navbar-actions" style="display: flex; align-items: center; gap: 1rem;">
+    <button class="btn-theme-toggle" (click)="toggleTheme()" [title]="isDarkTheme ? 'Switch to Light Theme' : 'Switch to Dark Theme'">
+      <i class="fa-solid" [ngClass]="isDarkTheme ? 'fa-sun' : 'fa-moon'"></i>
+    </button>
+    <div class="navbar-user" *ngIf="authService.isLoggedIn()">
+      <span class="user-info">{{ username }} ({{ role }})</span>
+      <button (click)="logout()" class="btn btn-secondary">Logout</button>
+    </div>
+    <div class="navbar-user" *ngIf="!authService.isLoggedIn()">
+      <a routerLink="/login" routerLinkActive="active" class="btn btn-primary" style="margin-right: 10px;">Login</a>
+      <a routerLink="/register" routerLinkActive="active" class="btn btn-secondary">Register</a>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

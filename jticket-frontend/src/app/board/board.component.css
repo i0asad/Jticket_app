@@ -1,0 +1,139 @@
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color-light);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.ticket-card {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+  border-left: 4px solid transparent;
+}
+
+.ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.ticket-card.delayed {
+  border-left-color: var(--danger-color);
+  background-color: #fef2f2;
+}
+
+.ticket-card.approaching {
+  border-left-color: var(--warning-color);
+  background-color: #fffbeb;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.25rem 0;
+}
+
+.ticket-title {
+  font-size: 1.1rem;
+  padding: 0 1.25rem;
+}
+
+.ticket-desc {
+  font-size: 0.9rem;
+  color: var(--text-color-light);
+  padding: 0 1.25rem;
+  flex-grow: 1;
+}
+
+.ticket-meta {
+  padding: 1rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--text-color-light);
+  border-top: 1px solid var(--border-color);
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ticket-actions {
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-color);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pass-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.loading-state, .no-tickets {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-color-light);
+  font-size: 1.1rem;
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-color-light);
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+}

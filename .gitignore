@@ -1,0 +1,28 @@
+# Dependency directories
+node_modules/
+
+# Angular build and cache
+.angular/
+dist/
+
+# Maven build
+target/
+
+# IDE files
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Docker compose files
+docker-compose.yml
+docker-compose*.yml
+
+# Archive files
+*.tgz
+*.tar.gz
+*.zip
+
+

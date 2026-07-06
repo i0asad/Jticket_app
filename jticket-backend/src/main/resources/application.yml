@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/jticket_db
+    username: jticket
+    password: password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# JWT Configuration
+jwt:
+  secret: "jticket-256-bit-secret-key-change-this-in-production-please"
+  expiration: 86400000  # 24 hours in milliseconds
+
+# App Configuration
+app:
+  cors:
+    allowed-origins: "http://localhost:4200"
+  # First admin bootstrap (auto-created if no ADMIN exists)
+  admin:
+    username: admin
+    email: admin@jticket.local
+    password: admin123
+  # SLA thresholds in hours
+  sla:
+    low-hours: 168       # 7 days
+    medium-hours: 72     # 3 days
+    high-hours: 24       # 1 day
+    urgent-hours: 4      # 4 hours
+
+# Azure Blob Storage (Azurite for local dev)
+azure:
+  storage:
+    connection-string: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;QueueEndpoint=http://127.0.0.1:10001/devstoreaccount1;TableEndpoint=http://127.0.0.1:10002/devstoreaccount1;"
+    container-name: "tickets"

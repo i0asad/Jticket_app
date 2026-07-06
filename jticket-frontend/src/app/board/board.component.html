@@ -1,0 +1,260 @@
+<div class="board-container">
+  
+  <!-- Header & Navigation -->
+  <div class="board-header">
+    <div class="tabs">
+      <button class="tab-btn" [class.active]="activeTab === 'my-tickets'" (click)="setTab('my-tickets')"><i class="fa-solid fa-ticket"></i> My Tickets</button>
+      <button *ngIf="isWorker || isModOrAdmin" class="tab-btn" [class.active]="activeTab === 'assigned'" (click)="setTab('assigned')"><i class="fa-solid fa-clipboard-user"></i> Assigned To Me <span *ngIf="isWorker" class="badge bg-primary"> {{ activeInProcessCount }}/3 Active </span></button>
+      <button *ngIf="isModOrAdmin" class="tab-btn" [class.active]="activeTab === 'all'" (click)="setTab('all')"><i class="fa-solid fa-layer-group"></i> All Tickets</button>
+      <button *ngIf="isModOrAdmin" class="tab-btn" [class.active]="activeTab === 'pass-requests'" (click)="setTab('pass-requests')"><i class="fa-solid fa-exchange-alt"></i> Pass Requests</button>
+    </div>
+    
+    <button *ngIf="isClient || isAdmin" class="btn btn-primary" (click)="showCreateModal = true"><i class="fa-solid fa-plus"></i> Create Request</button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <i class="fa-solid fa-spinner fa-spin"></i> Loading...
+  </div>
+
+  <!-- Ticket Grid -->
+  <div *ngIf="!isLoading && activeTab !== 'pass-requests'" class="ticket-grid">
+    <div *ngIf="tickets.length === 0" class="no-tickets"><i class="fa-solid fa-inbox fa-3x mb-3 text-muted"></i><br>No tickets found.</div>
+    
+    <div *ngFor="let ticket of tickets" class="ticket-card card">
+      
+      <div class="ticket-header">
+        <span class="badge" [ngClass]="'priority-' + ticket.priority.toLowerCase()">{{ ticket.priority }}</span>
+        <span class="badge" [ngClass]="'status-' + ticket.status.toLowerCase()">{{ ticket.status }}</span>
+      </div>
+      
+      <h3 class="ticket-title">{{ ticket.title }}</h3>
+      <p class="ticket-desc">{{ ticket.description }}</p>
+      
+      <div class="ticket-meta">
+        <div *ngIf="ticket.dueDate" class="meta-item"><i class="fa-solid fa-calendar"></i> Due: {{ ticket.dueDate }}</div>
+        <div class="meta-item"><i class="fa-solid fa-clock"></i> Created: {{ ticket.createdAt | date:'shortDate' }}</div>
+      </div>
+      
+      <!-- Ratings Info Display -->
+      <div class="ticket-ratings mt-2" *ngIf="(ticket.ticketRating && isModOrAdmin) || (ticket.workerRating && (isClient || isAdmin))">
+        <div *ngIf="ticket.ticketRating && isModOrAdmin" class="rating-display text-muted" style="font-size: 0.85rem;">
+          <i class="fa-solid fa-star text-warning"></i> Request Quality: {{ ticket.ticketRating }}/5
+        </div>
+        <div *ngIf="ticket.workerRating && (isClient || isAdmin)" class="rating-display text-muted" style="font-size: 0.85rem;">
+          <i class="fa-solid fa-star text-warning"></i> Worker Quality: {{ ticket.workerRating }}/5
+          <br><small *ngIf="ticket.ratingFeedback">"{{ ticket.ratingFeedback }}"</small>
+        </div>
+      </div>
+      
+      <!-- Actions -->
+      <div class="ticket-actions mt-3">
+        <!-- MOD Actions -->
+        <ng-container *ngIf="isModOrAdmin">
+          <button *ngIf="ticket.status === 'PENDING'" class="btn btn-success btn-sm" (click)="openApproveModal(ticket.id)"><i class="fa-solid fa-check"></i> Approve</button>
+          <button *ngIf="ticket.status === 'PENDING'" class="btn btn-danger btn-sm" (click)="openRejectModal(ticket.id)"><i class="fa-solid fa-ban"></i> Reject</button>
+          <button *ngIf="ticket.status === 'APPROVED' || ticket.status === 'PASSED' || (isAdmin && ticket.status === 'ASSIGNED')" class="btn btn-primary btn-sm" (click)="openAssignModal(ticket.id)"><i class="fa-solid fa-user-plus"></i> Assign</button>
+          <button *ngIf="(ticket.status === 'APPROVED' || ticket.status === 'PASSED') || (isAdmin && (ticket.status === 'ASSIGNED' || ticket.status === 'IN_PROGRESS'))" class="btn btn-secondary btn-sm" (click)="openCancelModal(ticket.id)"><i class="fa-solid fa-xmark"></i> Cancel</button>
+        </ng-container>
+        
+        <!-- ADMIN Actions -->
+        <ng-container *ngIf="isAdmin">
+          <button *ngIf="ticket.status === 'REJECTED' || ticket.status === 'CANCELLED'" class="btn btn-warning btn-sm" (click)="reviveTicket(ticket.id)"><i class="fa-solid fa-heart-pulse"></i> Revive</button>
+        </ng-container>
+
+        <!-- WORKER Actions -->
+        <ng-container *ngIf="isWorker && (ticket.status === 'ASSIGNED' || ticket.status === 'IN_PROGRESS') && activeTab === 'assigned'">
+          <button *ngIf="ticket.status === 'ASSIGNED'" class="btn btn-primary btn-sm" (click)="startWork(ticket.id)"><i class="fa-solid fa-play"></i> Start Work</button>
+          <button *ngIf="ticket.status === 'IN_PROGRESS'" class="btn btn-success btn-sm" (click)="completeTicket(ticket.id)"><i class="fa-solid fa-check-double"></i> Complete</button>
+          <button class="btn btn-warning btn-sm" (click)="openPassModal(ticket.id)"><i class="fa-solid fa-forward"></i> Request Pass</button>
+        </ng-container>
+        
+        <!-- CLIENT Actions -->
+        <ng-container *ngIf="isClient && ticket.status === 'COMPLETED' && !ticket.workerRating">
+          <button class="btn btn-success btn-sm" (click)="openRateModal(ticket.id)"><i class="fa-solid fa-star"></i> Rate Work</button>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pass Requests Grid -->
+  <div *ngIf="!isLoading && activeTab === 'pass-requests'" class="pass-grid">
+    <div *ngIf="passRequests.length === 0" class="no-tickets">No pending pass requests.</div>
+    <div *ngFor="let req of passRequests" class="card pass-card">
+      <div class="card-body">
+        <h4><i class="fa-solid fa-ticket"></i> Ticket ID: {{ req.ticketId }}</h4>
+        <p><strong><i class="fa-solid fa-user"></i> Worker ID:</strong> {{ req.workerId }}</p>
+        <p><strong><i class="fa-solid fa-comment"></i> Reason:</strong> {{ req.reason }}</p>
+        <div class="ticket-actions mt-3">
+          <button class="btn btn-success btn-sm" (click)="approvePassRequest(req.id)"><i class="fa-solid fa-check"></i> Approve Pass (-10 Mod)</button>
+          <button class="btn btn-danger btn-sm" (click)="denyPassRequest(req.id)"><i class="fa-solid fa-xmark"></i> Deny Pass (-15 Worker)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Create Ticket Modal -->
+<div class="modal-overlay" *ngIf="showCreateModal">
+  <div class="modal-content card">
+    <div class="card-header flex justify-between items-center">
+      <h3><i class="fa-solid fa-plus"></i> Create Request</h3>
+      <button class="btn-close" (click)="showCreateModal = false">&times;</button>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="createTicket()" #createForm="ngForm">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" name="title" class="form-control" [(ngModel)]="newTicket.title" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" class="form-control" [(ngModel)]="newTicket.description" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Due Date (Optional)</label>
+          <input type="date" name="dueDate" class="form-control" [(ngModel)]="newTicket.dueDate">
+        </div>
+        <div class="form-group">
+          <label>Attachment (Optional)</label>
+          <input type="file" class="form-control" (change)="onFileChange($event)">
+        </div>
+        <button type="submit" class="btn btn-primary mt-3" style="width: 100%" [disabled]="!createForm.form.valid">Submit</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Assign Modal -->
+<div class="modal-overlay" *ngIf="showAssignModal">
+  <div class="modal-content card">
+    <div class="card-header flex justify-between items-center">
+      <h3><i class="fa-solid fa-user-plus"></i> Assign Worker</h3>
+      <button class="btn-close" (click)="showAssignModal = false">&times;</button>
+    </div>
+    <div class="card-body">
+      <div class="form-group">
+        <label>Search Worker (Name, Email, or ID) & Press Enter</label>
+        <div class="search-container position-relative">
+            <i class="fa-solid fa-search" style="position: absolute; left: 10px; top: 10px;"></i>
+            <input type="text" class="form-control" style="padding-left: 30px;" [(ngModel)]="workerSearchQuery" (keyup.enter)="searchWorkersOnEnter($event)" placeholder="Search and press Enter...">
+        </div>
+      </div>
+      
+      <div *ngIf="assignableWorkers.length > 0" class="form-group mt-3">
+        <label>Select Worker</label>
+        <select class="form-control" [(ngModel)]="assignToWorkerId">
+          <option [ngValue]="null" disabled>-- Choose a worker --</option>
+          <option *ngFor="let w of assignableWorkers" [value]="w.id">
+            {{ w.username }} ({{ w.role }}) - Credibility: {{ w.role === 'ADMIN' ? '100' : w.credibilityScore }}
+          </option>
+        </select>
+      </div>
+      <div *ngIf="assignableWorkers.length === 0 && workerSearchQuery" class="text-muted mt-2 text-sm">
+        No workers found. Try another search.
+      </div>
+      
+      <button class="btn btn-primary mt-3" style="width: 100%" (click)="assignTicket()" [disabled]="!assignToWorkerId">Assign Ticket</button>
+    </div>
+  </div>
+</div>
+
+<!-- Approve Modal -->
+<div class="modal-overlay" *ngIf="showApproveModal">
+  <div class="modal-content card">
+    <div class="card-header flex justify-between items-center">
+      <h3><i class="fa-solid fa-check"></i> Approve Ticket</h3>
+      <button class="btn-close" (click)="showApproveModal = false">&times;</button>
+    </div>
+    <div class="card-body">
+      <div class="form-group">
+        <label>Set Priority</label>
+        <select class="form-control" [(ngModel)]="approvePriority">
+          <option [value]="TicketPriority.LOW">Low</option>
+          <option [value]="TicketPriority.MEDIUM">Medium</option>
+          <option [value]="TicketPriority.HIGH">High</option>
+          <option [value]="TicketPriority.URGENT">Urgent</option>
+        </select>
+      </div>
+      <div class="form-group mt-3">
+        <label>Rate Request Quality (1-5)</label>
+        <p class="text-muted" style="font-size: 0.85rem">How clear and actionable was the client's request?</p>
+        <select class="form-control" [(ngModel)]="ticketRating">
+          <option [value]="5">5 - Excellent (Client +5 pts)</option>
+          <option [value]="4">4 - Good (Client +2 pts)</option>
+          <option [value]="3">3 - Average (No change)</option>
+          <option [value]="2">2 - Poor (Client -5 pts)</option>
+          <option [value]="1">1 - Spam/Unclear (Client -5 pts)</option>
+        </select>
+      </div>
+      <button class="btn btn-success mt-3" style="width: 100%" (click)="approveTicket()">Confirm Approval</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reject/Cancel Modals -->
+<div class="modal-overlay" *ngIf="showRejectModal || showCancelModal">
+  <div class="modal-content card">
+    <div class="card-header flex justify-between items-center">
+      <h3><i class="fa-solid fa-ban"></i> {{ showRejectModal ? 'Reject' : 'Cancel' }} Ticket</h3>
+      <button class="btn-close" (click)="showRejectModal = false; showCancelModal = false">&times;</button>
+    </div>
+    <div class="card-body">
+      <div class="form-group mt-3">
+        <label>Rate Request Quality (1-5)</label>
+        <p class="text-muted" style="font-size: 0.85rem">Why are you closing this? Rate the quality of the request.</p>
+        <select class="form-control" [(ngModel)]="ticketRating">
+          <option [value]="3">3 - Average / Not Feasible (No change)</option>
+          <option [value]="2">2 - Poor / Not actionable (Client -5 pts)</option>
+          <option [value]="1">1 - Spam/Abusive (Client -5 pts)</option>
+        </select>
+      </div>
+      <button class="btn btn-danger mt-3" style="width: 100%" (click)="showRejectModal ? rejectTicket() : cancelTicket()">Confirm Closure</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rate Worker Modal -->
+<div class="modal-overlay" *ngIf="showRateModal">
+  <div class="modal-content card">
+    <div class="card-header flex justify-between items-center">
+      <h3><i class="fa-solid fa-star"></i> Rate Worker Performance</h3>
+      <button class="btn-close" (click)="showRateModal = false">&times;</button>
+    </div>
+    <div class="card-body">
+      <div class="form-group mt-3">
+        <label>Rating (1-5)</label>
+        <select class="form-control" [(ngModel)]="workerRating">
+          <option [value]="5">5 - Excellent Work (+10 pts)</option>
+          <option [value]="4">4 - Good Work (+5 pts)</option>
+          <option [value]="3">3 - Average (No change)</option>
+          <option [value]="2">2 - Poor Work (-10 pts)</option>
+          <option [value]="1">1 - Terrible / Incomplete (-10 pts)</option>
+        </select>
+      </div>
+      <div class="form-group mt-3">
+        <label>Feedback (Optional)</label>
+        <textarea class="form-control" [(ngModel)]="ratingFeedback" placeholder="Leave a comment for the worker..."></textarea>
+      </div>
+      <button class="btn btn-success mt-3" style="width: 100%" (click)="submitRateWorker()">Submit Rating</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pass Request Modal -->
+<div class="modal-overlay" *ngIf="showPassModal">
+  <div class="modal-content card">
+    <div class="card-header flex justify-between items-center">
+      <h3><i class="fa-solid fa-forward"></i> Request Pass</h3>
+      <button class="btn-close" (click)="showPassModal = false">&times;</button>
+    </div>
+    <div class="card-body">
+      <div class="form-group">
+        <label>Reason for passing</label>
+        <textarea class="form-control" [(ngModel)]="passReason" required rows="4"></textarea>
+      </div>
+      <button class="btn btn-warning mt-3" style="width: 100%" (click)="requestPass()" [disabled]="!passReason">Submit Request</button>
+    </div>
+  </div>
+</div>
